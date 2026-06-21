@@ -1,21 +1,22 @@
 ---
 name: python-learning
-description: Guided Python learning through theory → practice → quiz cycle. Use when user wants to learn Python systematically, needs help understanding Python concepts, or wants to practice coding with quizzes. Triggers: learn python, python tutorial, python skill, 学Python, Python学习.
+description: Structured Python learning with HTML slide decks, theory → practice → quiz cycle. Use when user wants to learn Python systematically, needs help understanding Python concepts, or wants to practice coding with quizzes. Triggers: learn python, python tutorial, python skill, 学Python, Python学习.
 ---
 
 # Python Learning Skill
 
-A structured, interactive Python learning experience. Each topic follows a **Theory → Practice → Quiz** cycle.
+A structured, interactive Python learning experience with **HTML slide decks**, **Theory → Practice → Quiz** cycle.
 
 ## How It Works
 
 When the user says "teach me Python" or "learn Python", follow this loop for EACH topic:
 
 ### Phase 1: Theory (学)
-1. Explain ONE concept clearly with a minimal code example
-2. Use analogies and real-world comparisons
-3. Keep it under 300 words — one idea at a time
-4. End with: "Does this make sense, or should I clarify anything?"
+1. Show the HTML slide deck for the current topic
+2. Explain ONE concept clearly with a minimal code example
+3. Use analogies and real-world comparisons
+4. Keep it under 300 words — one idea at a time
+5. End with: "Does this make sense, or should I clarify anything?"
 
 ### Phase 2: Practice (练)
 1. Give a small coding exercise based on the concept
@@ -29,6 +30,28 @@ When the user says "teach me Python" or "learn Python", follow this loop for EAC
 2. User answers verbally (no code needed)
 3. Score them — 3/3 = mastery, 2/3 = review, 0-1 = revisit tomorrow
 4. If mastery, unlock the next topic
+
+## Slide Deck Structure
+
+Each lesson has an HTML slide deck with 8 pages:
+
+| Page | Content |
+|------|---------|
+| 1 | **Title Slide** — Lesson number, topic name, level badge |
+| 2 | **Learning Objectives** — What you'll master by the end |
+| 3 | **Key Concepts** — Theory with code examples |
+| 4 | **Code Walkthrough** — Step-by-step example |
+| 5 | **Common Mistakes** — Pitfalls to avoid |
+| 6 | **Interactive Exercise** — Coding challenge |
+| 7 | **Summary** — Key takeaways |
+| 8 | **Quiz** — 3 questions to test understanding |
+
+Slides are styled with:
+- Clean, modern design (dark sidebar + light content area)
+- Syntax-highlighted code blocks
+- Responsive layout (works on laptop/tablet)
+- Navigation arrows between slides
+- Progress indicator
 
 ## Curriculum Map
 
@@ -128,3 +151,24 @@ User can say:
 - "Review [topic]" — revisit a concept
 - "Skip to [topic]" — jump ahead (not recommended for beginners)
 - "I'm stuck on [topic]" — extra help with explanation
+- "Show slides for [topic]" — open HTML slide deck
+- "生成课件" — generate HTML slides from lesson files
+
+## 生成课件流程
+
+用户可以通过 `generate-slides` Skill 自动生成课件：
+
+1. **写课程内容** — 在 `lessons/` 目录创建 markdown 文件
+   - 使用 `templates/lesson-template.md` 作为模板
+   - 填写 objectives, theory, examples, mistakes, exercise, summary, quizzes
+
+2. **生成 HTML 课件** — 运行生成脚本
+   ```bash
+   python3 generate_slides.py
+   ```
+   - 每个 lesson 文件生成一个 8 页的 HTML 课件
+   - 输出到 `slides/` 目录
+
+3. **预览课件** — 在浏览器打开 HTML 文件
+
+详细说明见 `generate-slides/SKILL.md`

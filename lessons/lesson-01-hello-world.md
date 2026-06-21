@@ -1,54 +1,56 @@
-# Lesson 1: Hello World & Print
+---
+id: 1
+title: Hello World 与 Print 输出
+level: 1
+level_name: 基础入门
+---
 
-## Theory (理论)
+## Objectives
+- 理解 print() 函数的作用
+- 区分字符串和数字的不同写法
+- 学会用逗号分隔打印多个值
 
-Python 的第一行代码永远是 `print()`。它的作用就是把内容显示在屏幕上。
+## Theory
+print() 是 Python 最基本的函数，作用是把内容显示在屏幕上。
 
-```python
-print("Hello, World!")
-print(42)
-print("I love", "Python")
-```
+你可以把它想象成"对电脑喊话"——你给它什么，它就在屏幕上显示什么。
 
-**类比：** `print()` 就像你对着喇叭喊话——你给它什么，它就显示什么。
+字符串必须用引号包裹，可以用双引号 "..." 或单引号 '...'
+数字不需要加引号，直接写就行
 
-**关键点：**
-- 字符串用引号包裹：`"..."` 或 `'...'`
-- 数字不用引号：`42`（不是 `"42"`）
-- 多个参数用逗号分隔，会自动加空格
+三个关键点：
+1. print("Hello") → 屏幕显示 Hello
+2. print(42) → 屏幕显示 42
+3. print("名字:", "小明") → 屏幕显示 名字: 小明
 
-**常见错误：**
-```python
-print(Hello)        # ❌ NameError: Hello 没定义
-print("Hello)       # ❌ SyntaxError: 引号没闭合
-```
+注意：逗号分隔的多个值，打印时会自动加空格。
 
-## Practice (练习)
+## Examples
+print("Hello, World!") | 在屏幕显示 Hello, World!
+print(42) | 在屏幕显示 42
+print("I love", "Python") | 在屏幕显示 I love Python
+print("2" + "3") | 在屏幕显示 53（这是字符串拼接，不是数学加法）
 
-在你的编辑器里写一段代码，完成以下任务：
-1. 打印一行 `"Hello, my name is [你的名字]"`
-2. 打印一行你的年龄
-3. 用一行代码同时打印你的名字和年龄（用逗号分隔）
+## Mistakes
+print(Hello) | ❌ 错误！Hello 没加引号，Python 会以为它是一个变量名
+print("Hello) | ❌ 错误！引号没有闭合，缺少右边的引号
+print("I'm learning") | ✅ 正确！单引号在双引号里面不需要转义
 
-写完把代码发给我，我来帮你 review。
+## Exercise
+请写一段代码完成以下任务：
+1. 用 print() 打印你的名字
+2. 用 print() 打印你的年龄（数字）
+3. 用一行 print() 同时打印名字和年龄
 
-## Quiz (测验)
+提示：print("名字", 年龄) 可以一行打印两个值
 
-回答以下问题：
+## Summary
+- print() 函数在屏幕上显示输出内容
+- 字符串必须加引号，数字不用加
+- 逗号分隔多个值，打印时自动加空格
+- "2" + "3" 是字符串拼接得 53，不是数学加法
 
-**Q1 (概念):** `print("5" + "3")` 会输出什么？
-- A) `8`
-- B) `53`
-- C) 报错
-
-**Q2 (读代码):** 下面这段代码有几处错误？
-```python
-print(Hello World!)
-print("I'm learning" "Python")
-```
-
-**Q3 (挑战):** 如何用一行 `print()` 输出以下内容？
-```
-***Python***
-```
-（提示：可以用多次重复的字符串）
+## Quizzes
+print("5" + "3") 会输出什么？ | 53（字符串拼接，不是数学加法8）
+print(Hello World!) 有几处错误？ | 2处错误——Hello没加引号、World不能直接跟在后面
+如何用一行代码打印 ***Python***？ | print("***Python***")

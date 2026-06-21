@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning - Lesson 2: 变量与数据类型</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        .container { display: flex; height: 100vh; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #1e293b;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #334155;
+        }
+        .sidebar h1 { font-size: 18px; margin-bottom: 8px; color: #38bdf8; }
+        .sidebar .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .level-1 { background: #22c55e; color: #000; }
+        .level-2 { background: #3b82f6; color: #fff; }
+        .level-3 { background: #a855f7; color: #fff; }
+        .level-4 { background: #f59e0b; color: #000; }
+        .level-5 { background: #ef4444; color: #fff; }
+        .level-6 { background: #ec4899; color: #fff; }
+        .level-7 { background: #6366f1; color: #fff; }
+        .nav-links { flex: 1; }
+        .nav-links a {
+            display: block;
+            padding: 8px 12px;
+            margin: 4px 0;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #334155;
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #38bdf8;
+            width: 5.7%;
+            transition: width 0.3s;
+        }
+
+        /* Main slides */
+        .main { flex: 1; position: relative; overflow: hidden; }
+        .slides-wrapper {
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        .slide {
+            height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+        .slide h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+        }
+        .slide h1 { font-size: 48px; margin-bottom: 10px; }
+        .slide-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .subtitle { font-size: 18px; color: #94a3b8; margin-top: 10px; }
+
+        /* Objectives */
+        .objectives { list-style: none; padding: 0; }
+        .objectives li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: #1e293b;
+            border-radius: 8px;
+            border-left: 4px solid #38bdf8;
+            font-size: 18px;
+        }
+
+        /* Theory */
+        .theory-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        /* Examples */
+        .examples { display: grid; gap: 20px; }
+        .example-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+        }
+        .example-card pre {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .example-card code { color: #38bdf8; }
+        .example-desc { color: #94a3b8; font-size: 14px; }
+
+        /* Mistakes */
+        .mistakes { display: grid; gap: 15px; }
+        .mistake-item {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ef4444;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .mistake-item .icon { margin-right: 10px; }
+
+        /* Exercise */
+        .exercise-box {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px dashed #38bdf8;
+        }
+        .exercise-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+        .exercise-box p { font-size: 20px; line-height: 1.6; }
+
+        /* Summary */
+        .summary-list { list-style: none; padding: 0; }
+        .summary-list li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: #1e293b;
+            border-radius: 8px;
+            border-left: 4px solid #22c55e;
+            font-size: 18px;
+        }
+
+        /* Quiz */
+        .quiz-section { display: grid; gap: 20px; }
+        .quiz-card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .quiz-card h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+        .quiz-card details { margin-top: 10px; }
+        .quiz-card summary {
+            cursor: pointer;
+            color: #38bdf8;
+            font-weight: 600;
+            padding: 10px;
+            background: #0f172a;
+            border-radius: 6px;
+        }
+        .quiz-card .answer {
+            padding: 15px;
+            margin-top: 10px;
+            background: #0f172a;
+            border-radius: 8px;
+            color: #22c55e;
+            font-size: 16px;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            background: #334155;
+            border: none;
+            color: #e2e8f0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-btn:hover { background: #38bdf8; color: #000; }
+        .slide-counter {
+            position: fixed;
+            bottom: 35px;
+            left: 280px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .slide { padding: 30px 20px; }
+            .slide h1 { font-size: 32px; }
+            .slide h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>🐍 Python</h1>
+            <div class="level-badge level-level-1">Level 1: 基础入门</div>
+            <div class="nav-links">
+                <a href="lesson-01.html">Lesson 1</a>
+                <a href="lesson-02.html">Lesson 2</a>
+                <a href="lesson-03.html">Lesson 3</a>
+                <a href="lesson-04.html">Lesson 4</a>
+                <a href="lesson-05.html">Lesson 5</a>
+                <a href="lesson-06.html">Lesson 6</a>
+                <a href="lesson-07.html">Lesson 7</a>
+                <a href="lesson-08.html">Lesson 8</a>
+                <a href="lesson-09.html">Lesson 9</a>
+                <a href="lesson-10.html">Lesson 10</a>
+                <a href="lesson-11.html">Lesson 11</a>
+                <a href="lesson-12.html">Lesson 12</a>
+                <a href="lesson-13.html">Lesson 13</a>
+                <a href="lesson-14.html">Lesson 14</a>
+                <a href="lesson-15.html">Lesson 15</a>
+                <a href="lesson-16.html">Lesson 16</a>
+                <a href="lesson-17.html">Lesson 17</a>
+                <a href="lesson-18.html">Lesson 18</a>
+                <a href="lesson-19.html">Lesson 19</a>
+                <a href="lesson-20.html">Lesson 20</a>
+                <a href="lesson-21.html">Lesson 21</a>
+                <a href="lesson-22.html">Lesson 22</a>
+                <a href="lesson-23.html">Lesson 23</a>
+                <a href="lesson-24.html">Lesson 24</a>
+                <a href="lesson-25.html">Lesson 25</a>
+                <a href="lesson-26.html">Lesson 26</a>
+                <a href="lesson-27.html">Lesson 27</a>
+                <a href="lesson-28.html">Lesson 28</a>
+                <a href="lesson-29.html">Lesson 29</a>
+                <a href="lesson-30.html">Lesson 30</a>
+                <a href="lesson-31.html">Lesson 31</a>
+                <a href="lesson-32.html">Lesson 32</a>
+                <a href="lesson-33.html">Lesson 33</a>
+                <a href="lesson-34.html">Lesson 34</a>
+                <a href="lesson-35.html">Lesson 35</a>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p style="margin-top: 10px; font-size: 12px; color: #64748b;">
+                Lesson 2/35
+            </p>
+        </div>
+
+        <div class="main">
+            <div class="slides-wrapper">
+
+        <div class="slide" data-slide="1">
+            <div class="slide-badge level-1" style="background: #22c55e; color: #000;">Level 1: 基础入门</div>
+            <h1>Lesson 2</h1>
+            <h2>变量与数据类型</h2>
+            <p class="subtitle">Python Learning Course</p>
+        </div>
+
+        <div class="slide" data-slide="2">
+            <h2>🎯 Learning Objectives</h2>
+            <ul class="objectives"><li>学会创建变量来存储数据</li><li>认识四种基本数据类型：int、float、str、bool</li><li>掌握类型之间的转换方法</li></ul>
+        </div>
+
+        <div class="slide" data-slide="3">
+            <h2>📖 Key Concepts</h2>
+            <div class="theory-content"><p>变量就像贴了标签的盒子——你把数据放进去，给盒子起个名字，以后通过名字就能拿到数据。</p><p>Python 有四种基本数据类型：</p><p>1. int（整数）—— 没有小数点的数字，如 25、-3、0</p><p>2. float（浮点数）—— 有小数点的数字，如 1.68、3.14</p><p>3. str（字符串）—— 用引号包裹的文字，如 "Alice"</p><p>4. bool（布尔值）—— 只有 True 或 False 两个值</p><p>Python 会自动判断类型，你不需要手动声明。</p><p>用 type() 函数可以查看任何变量的类型。</p><p>类型转换函数：</p><p>- int() 把其他类型转成整数</p><p>- float() 把其他类型转成浮点数</p><p>- str() 把其他类型转成字符串</p></div>
+        </div>
+
+        <div class="slide" data-slide="4">
+            <h2>💻 Code Examples</h2>
+            <div class="examples">
+            <div class="example-card">
+                <pre><code>name = "小明</code></pre>
+                <p class="example-desc">创建字符串变量，值为"小明"</p>
+            </div>
+            <div class="example-card">
+                <pre><code>age = 25</code></pre>
+                <p class="example-desc">创建整数变量，值为25</p>
+            </div>
+            <div class="example-card">
+                <pre><code>height = 1.68</code></pre>
+                <p class="example-desc">创建浮点数变量，值为1.68</p>
+            </div>
+            <div class="example-card">
+                <pre><code>is_student = True</code></pre>
+                <p class="example-desc">创建布尔变量，值为True</p>
+            </div>
+            <div class="example-card">
+                <pre><code>print(type(age))</code></pre>
+                <p class="example-desc">显示 <class 'int'></p>
+            </div>
+            <div class="example-card">
+                <pre><code>int("42")</code></pre>
+                <p class="example-desc">把字符串"42"转成整数42</p>
+            </div>
+            <div class="example-card">
+                <pre><code>str(42)</code></pre>
+                <p class="example-desc">把整数42转成字符串"42"</p>
+            </div></div>
+        </div>
+
+        <div class="slide" data-slide="5">
+            <h2>⚠️ Common Mistakes</h2>
+            <div class="mistakes"><div class="mistake-item"><span class="icon">❌</span> x = 5y | ❌ 变量名不能以数字开头</div><div class="mistake-item"><span class="icon">❌</span> int("abc") | ❌ 不能把非数字字符串转成整数</div><div class="mistake-item"><span class="icon">❌</span> name = Alice | ❌ Alice没加引号，Python会以为它是变量名</div></div>
+        </div>
+
+        <div class="slide" data-slide="6">
+            <h2>✏️ Your Turn!</h2>
+            <div class="exercise-box">
+                <h3>Practice Exercise</h3>
+                <p>写一个程序：
+1. 创建四个变量分别存储：姓名（字符串）、年龄（整数）、身高（浮点数）、是否学生（布尔值）
+2. 用 print() 打印每个变量的值
+3. 用 type() 打印每个变量的类型</p>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="7">
+            <h2>📋 Summary</h2>
+            <ul class="summary-list"><li>变量用 = 赋值，名字在左边，值在右边</li><li>int = 整数，float = 小数，str = 文字，bool = True/False</li><li>type() 查看类型，int()/float()/str() 转换类型</li><li>Python 自动推断类型，不需要手动声明</li></ul>
+        </div>
+
+        <div class="slide" data-slide="8">
+            <h2>🧠 Quiz Time!</h2>
+            <div class="quiz-section">
+        <div class="quiz-card">
+            <h4>Question 1: score = 95.5 是什么类型？</h4>
+            <details>
+                <summary>Show Answer</summary>
+                <p class="answer">float（浮点数，因为有小数点）</p>
+            </details>
+        </div>
+        <div class="quiz-card">
+            <h4>Question 2: x = "10"; y = 5; print(x + str(y)) 输出什么？</h4>
+            <details>
+                <summary>Show Answer</summary>
+                <p class="answer">105（字符串"10"拼接字符串"5"）</p>
+            </details>
+        </div>
+        <div class="quiz-card">
+            <h4>Question 3: 如何把字符串"3.14"转成整数3？</h4>
+            <details>
+                <summary>Show Answer</summary>
+                <p class="answer">int(float("3.14"))（先转float再转int）</p>
+            </details>
+        </div></div>
+        </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="nav-btn" onclick="prevSlide()">←</button>
+                <button class="nav-btn" onclick="nextSlide()">→</button>
+            </div>
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / 8
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function showSlide(n) {
+            if (n < 1) n = 1;
+            if (n > totalSlides) n = totalSlides;
+            currentSlide = n;
+            const wrapper = document.querySelector('.slides-wrapper');
+            wrapper.style.transform = `translateY(-${(n-1) * 100}vh)`;
+            document.getElementById('current-slide').textContent = n;
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
